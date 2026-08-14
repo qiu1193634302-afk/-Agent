@@ -1,0 +1,44 @@
+{
+  "company": {
+    "name": "远川包装（模拟）",
+    "industry": "包装制造",
+    "period": "2026-04"
+  },
+  "documents": [
+    {
+      "id": "ORD-0412",
+      "type": "订单截图",
+      "date": "2026-04-12",
+      "fields": {
+        "customer": "华东某连锁（模拟）",
+        "promised_delivery": "2026-04-20",
+        "updated_delivery": "2026-04-27",
+        "order_amount": 128000
+      }
+    },
+    {
+      "id": "CASH-0418",
+      "type": "回款流水",
+      "date": "2026-04-18",
+      "fields": {
+        "account": "企业基本结算户（模拟）"
+      }
+    },
+    {
+      "id": "CON-0328",
+      "type": "合同摘要",
+      "date": "2026-03-28",
+      "fields": {
+        "customer": "华东某连锁（模拟）",
+        "top_customer_share": 0.72,
+        "payment_term_days": 60,
+        "term_note": "账期条款需结合补充协议核实"
+      }
+    }
+  ],
+  "repayments": [
+    {"date": "2026-02-22", "amount": 26000, "customer": "华东某连锁（模拟）"},
+    {"date": "2026-03-04", "amount": 41000, "customer": "华东某连锁（模拟）"},
+    {"date": "2026-04-18", "amount": 38000, "customer": "华东某连锁（模拟）"}
+  ]
+}

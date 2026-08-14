@@ -1,0 +1,152 @@
+{
+  "product": "企脉｜中小企业经营画像 Agent",
+  "company_profile": {
+    "name": "远川包装（模拟）",
+    "industry": "包装制造",
+    "period": "2026-04",
+    "mode": "模拟数据"
+  },
+  "observed_facts": [
+    {
+      "field": "客户",
+      "value": "华东某连锁（模拟）",
+      "source": "订单截图 / ORD-0412",
+      "status": "已识别"
+    },
+    {
+      "field": "订单金额",
+      "value": "¥128,000",
+      "source": "订单截图 / ORD-0412",
+      "status": "已识别"
+    },
+    {
+      "field": "原计划交付",
+      "value": "2026-04-20",
+      "source": "订单截图 / ORD-0412",
+      "status": "已识别"
+    },
+    {
+      "field": "合同账期",
+      "value": "60 天",
+      "source": "合同摘要 / CON-0328",
+      "status": "待确认"
+    }
+  ],
+  "signals": [
+    {
+      "id": "SIG-01",
+      "title": "交付节点出现变动",
+      "status": "待人工确认",
+      "severity": "关注",
+      "certainty": "规则命中，原因未确认",
+      "rule": "updated_delivery > promised_delivery",
+      "explanation": "订单交付日期较原计划后移 7 天，需核实是否为客户变更、产能安排或物流原因。",
+      "evidence": [
+        {
+          "source": "订单截图 / ORD-0412",
+          "field": "promised_delivery",
+          "value": "2026-04-20"
+        },
+        {
+          "source": "订单截图 / ORD-0412",
+          "field": "updated_delivery",
+          "value": "2026-04-27"
+        }
+      ],
+      "questions": [
+        "是否存在客户变更或补充协议？",
+        "是否存在生产/物流异常记录？"
+      ],
+      "actions": [
+        "补充订单变更记录",
+        "在客户回访中核实交付原因"
+      ]
+    },
+    {
+      "id": "SIG-02",
+      "title": "相邻回款间隔拉长",
+      "status": "待人工确认",
+      "severity": "关注",
+      "certainty": "规则命中，原因未确认",
+      "rule": "max(repayment_gap_days) > 30",
+      "explanation": "样例回款时间线中最大相邻间隔为 45 天，不能直接等同于风险，需要核实账期、争议款或季节性因素。",
+      "evidence": [
+        {
+          "source": "回款流水 / CASH-0418",
+          "field": "repayment_dates",
+          "value": "2026-02-22, 2026-03-04, 2026-04-18"
+        },
+        {
+          "source": "日期计算工具",
+          "field": "max_gap_days",
+          "value": "45"
+        }
+      ],
+      "questions": [
+        "是否存在已开票未到期？",
+        "是否存在争议款或季节性回款？"
+      ],
+      "actions": [
+        "补充应收账款明细",
+        "生成客户回访提纲"
+      ]
+    },
+    {
+      "id": "SIG-03",
+      "title": "客户集中情况需要核实",
+      "status": "待人工确认",
+      "severity": "关注",
+      "certainty": "规则命中，经营影响未确认",
+      "rule": "top_customer_share >= 0.60",
+      "explanation": "合同摘要记录单一客户贡献约 72%，需核实客户结构、订单稳定性与替代来源。",
+      "evidence": [
+        {
+          "source": "合同摘要 / CON-0328",
+          "field": "top_customer_share",
+          "value": "0.72"
+        },
+        {
+          "source": "合同摘要 / CON-0328",
+          "field": "customer",
+          "value": "华东某连锁（模拟）"
+        }
+      ],
+      "questions": [
+        "该客户占比是否为季节性阶段值？",
+        "是否存在其他稳定客户或在手订单？"
+      ],
+      "actions": [
+        "补充客户结构摘要",
+        "生成订单来源核查清单"
+      ]
+    }
+  ],
+  "quality_warnings": [],
+  "service_tasks": [
+    {
+      "type": "客户回访",
+      "task": "补充订单变更记录；在客户回访中核实交付原因；补充应收账款明细；生成客户回访提纲；补充客户结构摘要；生成订单来源核查清单",
+      "status": "待人工确认"
+    },
+    {
+      "type": "补充材料",
+      "task": "收集订单变更、应收明细和客户结构摘要",
+      "status": "待补充"
+    },
+    {
+      "type": "跟踪提醒",
+      "task": "将已确认信号纳入下一次经营复盘",
+      "status": "待安排"
+    }
+  ],
+  "human_confirmation": {
+    "required": true,
+    "message": "以上内容仅为资料理解、规则匹配和风险提示，不替代授信审批、投资判断、保险赔付或其他专业机构决策。"
+  },
+  "audit": {
+    "rules_version": "demo-0.1",
+    "generated_at": "2026-08-15T01:55:38+08:00",
+    "input_file": "sample_data/case.json",
+    "data_policy": "自建模拟数据；不包含真实企业或个人敏感信息。"
+  }
+}

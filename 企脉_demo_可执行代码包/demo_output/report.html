@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>企脉经营画像｜远川包装（模拟）</title>
+<style>
+body{margin:0;background:#f5f7fa;color:#101318;font-family:Arial,'Microsoft YaHei',sans-serif;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:34px 26px 60px}
+h1{font-size:34px;margin:0 0 8px} h2{font-size:24px;margin:34px 0 14px} h3{font-size:19px;margin:0} h4{font-size:15px;color:#1f5ec8;margin:14px 0 3px}
+.eyebrow{color:#1f5ec8;font-weight:bold;font-size:14px} .muted{color:#5d6672}
+.hero{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:24px}
+.tag{background:#ddf1fc;color:#1f5ec8;border-radius:999px;padding:6px 12px;font-weight:bold;font-size:13px}
+.notice{background:#fff4de;border:1px solid #ead49e;padding:13px 16px;border-radius:10px;margin:20px 0}
+.notice strong{color:#8a5b00} table{width:100%;border-collapse:collapse;background:white;border:1px solid #d7dce2} th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #e4e8ed;font-size:14px} th{color:#5d6672;font-weight:bold}
+.signal{background:white;border:1px solid #b9e4f9;border-radius:12px;padding:18px 20px;margin:14px 0} .signal-head{display:flex;align-items:center;gap:12px} .signal-head span{color:#1f5ec8;font-weight:bold} .signal-head em{margin-left:auto;background:#eaf6fd;color:#1f5ec8;padding:4px 10px;border-radius:999px;font-style:normal;font-size:13px} .signal p{margin:12px 0 0;font-size:16px} ul{margin:4px 0 0;padding-left:20px} li{margin:4px 0} .rule{margin-top:14px;padding:9px 12px;background:#f1f3f5;color:#5d6672;font-size:13px;border-radius:7px}
+.tasks{background:#eaf6fd;border:1px solid #c9e8f7;border-radius:12px;padding:17px 20px} .tasks span{float:right;color:#1f5ec8;font-size:13px}
+.footer{color:#5d6672;font-size:13px;margin-top:34px;border-top:1px solid #c8ced6;padding-top:14px}
+@media(max-width:800px){.hero{display:block} table{font-size:12px} th,td{padding:8px}}
+</style></head><body><main class='wrap'>
+<div class='eyebrow'>AI+金融 / 企脉 · 初赛 Demo</div><div class='hero'><div><h1>远川包装（模拟） · 经营画像</h1><div class='muted'>包装制造 · 2026-04</div></div><span class='tag'>模拟数据</span></div>
+<div class='notice'><strong>金融辅助边界：</strong>以上内容仅为资料理解、规则匹配和风险提示，不替代授信审批、投资判断、保险赔付或其他专业机构决策。</div>
+<h2>一、结构化事实</h2><table><thead><tr><th>字段</th><th>抽取结果</th><th>来源</th><th>状态</th></tr></thead><tbody><tr><td>客户</td><td>华东某连锁（模拟）</td><td>订单截图 / ORD-0412</td><td>已识别</td></tr><tr><td>订单金额</td><td>¥128,000</td><td>订单截图 / ORD-0412</td><td>已识别</td></tr><tr><td>原计划交付</td><td>2026-04-20</td><td>订单截图 / ORD-0412</td><td>已识别</td></tr><tr><td>合同账期</td><td>60 天</td><td>合同摘要 / CON-0328</td><td>待确认</td></tr></tbody></table>
+<h2>二、经营信号与证据链</h2><article class='signal'><div class='signal-head'><span>SIG-01</span><b>交付节点出现变动</b><em>待人工确认</em></div><p>订单交付日期较原计划后移 7 天，需核实是否为客户变更、产能安排或物流原因。</p><h4>证据链</h4><ul><li><b>订单截图 / ORD-0412</b> · promised_delivery = 2026-04-20</li><li><b>订单截图 / ORD-0412</b> · updated_delivery = 2026-04-27</li></ul><h4>待核问题</h4><ul><li>是否存在客户变更或补充协议？</li><li>是否存在生产/物流异常记录？</li></ul><div class='rule'>规则卡：updated_delivery &gt; promised_delivery · 确定性：规则命中，原因未确认</div></article><article class='signal'><div class='signal-head'><span>SIG-02</span><b>相邻回款间隔拉长</b><em>待人工确认</em></div><p>样例回款时间线中最大相邻间隔为 45 天，不能直接等同于风险，需要核实账期、争议款或季节性因素。</p><h4>证据链</h4><ul><li><b>回款流水 / CASH-0418</b> · repayment_dates = 2026-02-22, 2026-03-04, 2026-04-18</li><li><b>日期计算工具</b> · max_gap_days = 45</li></ul><h4>待核问题</h4><ul><li>是否存在已开票未到期？</li><li>是否存在争议款或季节性回款？</li></ul><div class='rule'>规则卡：max(repayment_gap_days) &gt; 30 · 确定性：规则命中，原因未确认</div></article><article class='signal'><div class='signal-head'><span>SIG-03</span><b>客户集中情况需要核实</b><em>待人工确认</em></div><p>合同摘要记录单一客户贡献约 72%，需核实客户结构、订单稳定性与替代来源。</p><h4>证据链</h4><ul><li><b>合同摘要 / CON-0328</b> · top_customer_share = 0.72</li><li><b>合同摘要 / CON-0328</b> · customer = 华东某连锁（模拟）</li></ul><h4>待核问题</h4><ul><li>该客户占比是否为季节性阶段值？</li><li>是否存在其他稳定客户或在手订单？</li></ul><div class='rule'>规则卡：top_customer_share &gt;= 0.60 · 确定性：规则命中，经营影响未确认</div></article>
+<h2>三、服务任务</h2><div class='tasks'><ul><li><b>客户回访</b>：补充订单变更记录；在客户回访中核实交付原因；补充应收账款明细；生成客户回访提纲；补充客户结构摘要；生成订单来源核查清单 <span>待人工确认</span></li><li><b>补充材料</b>：收集订单变更、应收明细和客户结构摘要 <span>待补充</span></li><li><b>跟踪提醒</b>：将已确认信号纳入下一次经营复盘 <span>待安排</span></li></ul></div>
+<h2>四、数据质量与审计</h2><ul><li>未发现输入完整性问题。</li></ul><p class='muted'>规则版本：demo-0.1 · 生成时间：2026-08-15T01:55:38+08:00 · 自建模拟数据；不包含真实企业或个人敏感信息。</p>
+<div class='footer'>企脉 Demo 仅用于验证资料理解、规则匹配、风险提示与流程辅助闭环；不构成授信、投资、赔付或法律合规结论。</div>
+</main></body></html>
